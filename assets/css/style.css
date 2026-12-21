@@ -120,15 +120,15 @@ h1, h2, h3, h4 { line-height: 1.25; margin: 0; }
 .profile {
   padding-top: 40px;
   border-top: 1px solid var(--border);
-  display: grid; grid-template-columns: 240px 1fr; gap: 48px;
+  display: grid; grid-template-columns: 264px 1fr; gap: 48px;
 }
 .name { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; }
 .name-ko { display: block; margin-top: 4px; font-family: var(--sans); font-size: 0.95rem; font-weight: 400; color: var(--text-muted); }
 .position { margin: 14px 0 0; font-weight: 500; }
 .area { margin: 2px 0 0; color: var(--text-muted); font-size: 0.95rem; }
 
-.profile-links { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; }
-.profile-links a::after { content: " →"; opacity: .6; }
+.profile-links { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 4px 0; font-size: 0.92rem; }
+.profile-links li:not(:last-child)::after { content: "·"; margin: 0 9px; color: var(--text-muted); }
 
 .bio p { margin: 0 0 1em; }
 .bio p:last-child { margin-bottom: 0; }
@@ -247,7 +247,6 @@ h1, h2, h3, h4 { line-height: 1.25; margin: 0; }
   .site-nav a.active { box-shadow: none; color: var(--accent); }
 
   .profile { grid-template-columns: 1fr; gap: 28px; }
-  .profile-links { flex-direction: row; flex-wrap: wrap; gap: 16px; }
   .directions { grid-template-columns: 1fr; }
 }
 
