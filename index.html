@@ -10,7 +10,7 @@
   <meta property="og:description" content="Building Next-Generation Data Systems for AI. Ph.D. student at Seoul National University.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222c">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,16 +51,16 @@
               <button type="button" class="vec-filter" data-filter="2" aria-pressed="false"><i class="dot dot-2"></i>audio</button>
             </div>
             <div class="vec-controls vec-params" role="group" aria-label="Beam search parameters">
-              <span class="vec-label">beam width L =</span>
+              <abbr class="vec-label" title="beam width">L =</abbr>
               <button type="button" class="vec-step" data-param="L" data-delta="-1" aria-label="Decrease beam width L">&minus;</button>
               <output class="vec-val" id="vec-L">10</output>
               <button type="button" class="vec-step" data-param="L" data-delta="1" aria-label="Increase beam width L">+</button>
-              <span class="vec-label vec-gap">k =</span>
+              <abbr class="vec-label vec-gap" title="number of results">k =</abbr>
               <button type="button" class="vec-step" data-param="K" data-delta="-1" aria-label="Decrease k">&minus;</button>
               <output class="vec-val" id="vec-K">5</output>
               <button type="button" class="vec-step" data-param="K" data-delta="1" aria-label="Increase k">+</button>
+              <span class="vec-readout" id="vec-readout"></span>
             </div>
-            <p class="vec-readout" id="vec-readout"></p>
           </div>
         </div>
       </div>
@@ -357,8 +357,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/vecspace.js"></script>
-  <script src="assets/js/papers-sql.js"></script>
+  <script src="assets/js/main.js?v=20261222c"></script>
+  <script src="assets/js/vecspace.js?v=20261222c"></script>
+  <script src="assets/js/papers-sql.js?v=20261222c"></script>
 </body>
 </html>

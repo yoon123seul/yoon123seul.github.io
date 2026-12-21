@@ -24,7 +24,6 @@
   const M = 4;            // nearest-neighbor links per node
   const HOLD_MS = 2200;   // pause on the finished result
   const SIDE_MIN = 220;   // a side margin narrower than this is not used for auto queries
-  const NAMES = ['text', 'image', 'audio'];
 
   let W = 0, H = 0, P = [], adj = [], edges = [], entry = 0, filter = -1, colors = {};
   let colL = 0, colR = 0; // text column, in canvas px
@@ -299,9 +298,8 @@
     if (trace) {
       const s = Math.min(shown, trace.steps.length);
       const comps = s ? trace.steps[s - 1].comps : 1;
-      const f = filter < 0 ? 'any' : NAMES[filter];
       const found = s >= trace.steps.length ? ` · results ${trace.results.length}/${K}` : '';
-      const text = `modality = ${f} · hops ${s} · distance computations ${comps}/${P.length}${found}`;
+      const text = `hops ${s} · distance computations ${comps}/${P.length}${found}`;
       if (readout.textContent !== text) readout.textContent = text;
     }
   }

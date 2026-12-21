@@ -295,7 +295,7 @@ h1, h2, h3, h4 { line-height: 1.25; margin: 0; }
 .vec-filter[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
 .dot-0 { background: var(--c0); } .dot-1 { background: var(--c1); } .dot-2 { background: var(--c2); }
-.vec-params { margin-top: 8px; }
+.vec-params { margin-top: 10px; }
 .vec-gap { margin-left: 14px; }
 .vec-step {
   font: inherit; line-height: 1; cursor: pointer; color: var(--text);
@@ -305,7 +305,8 @@ h1, h2, h3, h4 { line-height: 1.25; margin: 0; }
 .vec-step:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
 .vec-step:disabled { opacity: 0.35; cursor: default; }
 .vec-val { min-width: 2ch; text-align: center; color: var(--text); font-variant-numeric: tabular-nums; }
-.vec-readout { margin: 10px 0 0; font-variant-numeric: tabular-nums; min-height: 1.4em; }
+.vec-readout { margin-left: 14px; font-variant-numeric: tabular-nums; }
+.vec-label[title] { text-decoration: none; cursor: help; }
 
 @media (max-width: 600px) {
   .hero-stage { padding: 56px 0 36px; min-height: 400px; }
