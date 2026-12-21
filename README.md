@@ -11,6 +11,7 @@ assets/js/vecspace.js # hero demo: beam search on a proximity graph (canvas)
 assets/js/papers-sql.js # SQL console over the publication list
 assets/favicon.svg
 assets/profile.jpg    # profile photo
+assets/cv.pdf         # CV (built from cv/cv.html by cv/build.sh)
 ```
 
 ## Adding a paper
@@ -39,4 +40,3 @@ For a project site served under a sub-path, change those links to include the su
 - [ ] Confirm the TRACE paper's final ICLR 2027 decision is public before deploying (it was still a submission on OpenReview)
 - [ ] Confirm ICLR 2027 venue for Dynin-Omni and Omni-StoryBench (arXiv pages do not mention it yet)
 - [ ] Add Code / BibTeX links where available (DBLP gives exact BibTeX)
-- [ ] Add a CV section once a PDF exists

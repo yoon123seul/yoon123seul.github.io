@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mintaek Lim — CV</title>
+<!-- Source for assets/cv.pdf. Rebuild with: ./cv/build.sh -->
+<style>
+  @page { size: A4; margin: 11mm 15mm 10mm 15mm; }
+  :root {
+    --text: #1c1f24;
+    --muted: #5b6270;
+    --rule: #d5d9e0;
+    --accent: #1f4e8c;
+    --serif: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, Georgia, "AppleMyungjo", "Nanum Myeongjo", serif;
+    --sans: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: var(--text); font-family: var(--serif); font-size: 9.5pt; line-height: 1.33; }
+  a { color: inherit; text-decoration: none; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+           padding-bottom: 10px; border-bottom: 1.4px solid var(--text); }
+  h1 { margin: 0; font-size: 24pt; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
+  .role { margin: 4px 0 0; font-size: 10.5pt; color: var(--muted); }
+  .contact { font-family: var(--sans); font-size: 8.4pt; line-height: 1.55; text-align: right; color: var(--muted); }
+  .contact a { color: var(--accent); }
+
+  section { margin-top: 10px; }
+  h2 { break-after: avoid; margin: 0 0 6px; padding-bottom: 3px; border-bottom: 0.6px solid var(--rule);
+       font-family: var(--sans); font-size: 8.6pt; font-weight: 700; letter-spacing: 0.12em;
+       text-transform: uppercase; color: var(--accent); }
+  h3 { break-after: avoid; margin: 7px 0 3px; font-family: var(--sans); font-size: 8.2pt; font-weight: 600;
+       letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+  .statement { margin: 0; }
+
+  .entry { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; margin-bottom: 6px; break-inside: avoid; }
+  .entry-title { font-weight: 600; }
+  .entry-date { font-family: var(--sans); font-size: 8.8pt; color: var(--muted); white-space: nowrap; }
+  .entry-sub { grid-column: 1 / -1; font-style: italic; }
+  .entry ul { grid-column: 1 / -1; margin: 2px 0 0; padding-left: 15px; }
+  .entry li { margin: 1px 0; }
+
+  .award { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 3px; }
+  .award b { font-weight: 600; }
+  ol.pubs { list-style: none; margin: 0; padding: 0; }
+  .pub { display: grid; grid-template-columns: 88px 1fr; column-gap: 10px; margin-bottom: 5px; break-inside: avoid; }
+  .tag { font-family: var(--sans); font-size: 7.6pt; font-weight: 700; color: var(--accent); padding-top: 1.5px; }
+  .tag.ws { color: #6b5a2e; }
+  .tag.book { color: var(--muted); }
+  .pub-gloss { color: var(--muted); }
+  .pub-title { font-weight: 600; }
+  .pub-authors { color: var(--text); }
+  .pub-authors b { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 0.6px; }
+  .pub-venue { font-style: italic; color: var(--muted); }
+  .pub-links { font-family: var(--sans); font-size: 8pt; color: var(--accent); }
+
+  .note { font-family: var(--sans); font-size: 8pt; color: var(--muted); margin: 0 0 6px; }
+  .interests { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px;
+               font-family: var(--sans); font-size: 8.8pt; }
+  .interests li::before { content: "▪"; color: var(--accent); margin-right: 6px; font-size: 7pt; vertical-align: 1px; }
+
+  footer { margin-top: 10px; font-family: var(--sans); font-size: 7.6pt; color: var(--muted); text-align: right; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Mintaek Lim</h1>
+    <p class="role">Ph.D. Student, Seoul National University · Data Systems for AI</p>
+  </div>
+  <div class="contact">
+    <a href="mailto:victorlim@snu.ac.kr">victorlim@snu.ac.kr</a><br>
+    <a href="https://yoon123seul.github.io/">yoon123seul.github.io</a><br>
+    <a href="https://scholar.google.com/citations?user=qbUwUoAAAAAJ">Google Scholar</a> ·
+    <a href="https://dblp.org/pid/349/4875">DBLP</a>
+  </div>
+</header>
+
+<section>
+  <h2>Research</h2>
+  <p class="statement">I build next-generation data systems for AI, extending database principles (indexing, federation, query planning, optimization, and execution) to modern AI-driven retrieval workloads.</p>
+  <ul class="interests">
+    <li>Vector Databases &amp; ANN Search</li>
+    <li>Heterogeneous &amp; Federated Retrieval</li>
+    <li>Query Processing &amp; Optimization</li>
+    <li>Retrieval-Augmented Generation</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="entry">
+    <span class="entry-title">Seoul National University (SNU)</span>
+    <span class="entry-date">Fall 2024 – Present</span>
+    <span class="entry-sub">Ph.D. Student</span>
+    <ul>
+      <li>Advisor: Prof. Jaeyoung Do</li>
+      <li>Research: Database Systems, Vector Databases, Retrieval Systems, and AI Data Infrastructure</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <span class="entry-title">Gwangju Institute of Science and Technology (GIST)</span>
+    <span class="entry-date">2024</span>
+    <span class="entry-sub">B.S., School of Electrical Engineering and Computer Science</span>
+    <ul>
+      <li>Advisor: Prof. Sundong Kim</li>
+      <li>Thesis: <a href="https://sundong.kim/assets/pdf/thesis-students/MintaekLim_GIST_BS_Thesis.pdf"><i>Abductive Symbolic Solver on Abstraction and Reasoning Corpus</i></a></li>
+      <li>Research: Symbolic AI, Abstract Reasoning, Knowledge Graphs, and Neuro-Symbolic AI</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Honors &amp; Awards</h2>
+  <div class="award">
+    <span><b>Graduation with Honors</b>, Gwangju Institute of Science and Technology (GIST)</span>
+    <span class="entry-date">2024</span>
+  </div>
+  <div class="award">
+    <span><b>Best Research Award for Bachelors</b>, GIST School of Electrical Engineering and Computer Science</span>
+    <span class="entry-date">Fall 2023</span>
+  </div>
+</section>
+
+<section>
+  <h2>Publications</h2>
+  <p class="note">† equal contribution</p>
+
+  <h3>Conference &amp; Journal Papers</h3>
+  <ol class="pubs">
+    <li class="pub">
+      <span class="tag">VLDB 2027</span>
+      <div>
+        <span class="pub-title">Federated Vector Retrieval across Heterogeneous VectorDBs.</span>
+        <span class="pub-authors"><b>Mintaek Lim</b>, Sieun Hyeon, Geon Choi, Jaeyoung Do.</span>
+        <span class="pub-venue">Proceedings of the VLDB Endowment (PVLDB).</span>
+        <span class="pub-links"><a href="https://arxiv.org/abs/2611.01514">arXiv</a> · <a href="https://doi.org/10.14778/3860016.3860050">DOI</a></span>
+      </div>
+    </li>
+    <li class="pub">
+      <span class="tag">ICLR 2027</span>
+      <div>
+        <span class="pub-title">Dynin-Omni: Omnimodal Unified Large Diffusion Language Model.</span>
+        <span class="pub-authors">Jaeik Kim, Woojin Kim, Jihwan Hong, Yejoon Lee, Sieun Hyeon, <b>Mintaek Lim</b>, Yunseok Han, Dogeun Kim, Hoeun Lee, Hyeonggeun Kim, Jinhyeok Kim, Jaeyoung Do.</span>
+        <span class="pub-venue">International Conference on Learning Representations (ICLR).</span>
+        <span class="pub-links"><a href="https://arxiv.org/abs/2604.00007">arXiv</a> · <a href="https://dynin.ai/omni/">Project</a></span>
+      </div>
+    </li>
+    <li class="pub">
+      <span class="tag">ICLR 2027</span>
+      <div>
+        <span class="pub-title">What Comes Next? Omni-StoryBench for Evaluating Story-Grounded Omnimodal Generation.</span>
+        <span class="pub-authors">Sieun Hyeon, Yejoon Lee, <b>Mintaek Lim</b>, Woojin Kim, Jaeik Kim, Jaeyoung Do.</span>
+        <span class="pub-venue">International Conference on Learning Representations (ICLR).</span>
+        <span class="pub-links"><a href="https://arxiv.org/abs/2609.37317">arXiv</a></span>
+      </div>
+    </li>
+    <li class="pub">
+      <span class="tag">ICLR 2027</span>
+      <div>
+        <span class="pub-title">Where Is the Patient Heading? Multi-Path Forecast-Aware Mortality Prediction in the ICU.</span>
+        <span class="pub-authors">Sunghwan Steve Cho, <b>Mintaek Lim</b>, Yohan Lee, Taehoon Ko, Jaeyoung Do.</span>
+        <span class="pub-venue">International Conference on Learning Representations (ICLR).</span>
+      </div>
+    </li>
+    <li class="pub">
+      <span class="tag">VLDB 2026</span>
+      <div>
+        <span class="pub-title">Revisiting Filtered ANN Benchmarks: A Hardness-Controlled Benchmark Generator for Realistic Evaluation.</span>
+        <span class="pub-authors"><b>Mintaek Lim</b>, Dogeun Kim, Minwoo Kim, Jaeyoung Do.</span>
+        <span class="pub-venue">Proceedings of the VLDB Endowment (PVLDB).</span>
+        <span class="pub-links"><a href="https://arxiv.org/abs/2606.14193">arXiv</a> · <a href="https://doi.org/10.14778/3828612.3828630">DOI</a></span>
+      </div>
+    </li>
+  </ol>
+
+  <h3>Workshop Papers</h3>
+  <ol class="pubs">
+    <li class="pub">
+      <span class="tag ws">IJCAI-LNSAI 2024</span>
+      <div>
+        <span class="pub-title">Abductive Symbolic Solver on Abstraction and Reasoning Corpus.</span>
+        <span class="pub-authors"><b>Mintaek Lim</b>†, Seokki Lee†, Liyew Woletemaryam Abitew, Sundong Kim.</span>
+        <span class="pub-venue">First International Workshop on Logical Foundations of Neuro-Symbolic AI, co-located with IJCAI 2024.</span>
+        <span class="pub-links"><a href="https://arxiv.org/abs/2411.18158">arXiv</a> · <a href="https://ceur-ws.org/Vol-3819/">Proceedings</a></span>
+      </div>
+    </li>
+    <li class="pub">
+      <span class="tag ws">ICML-W 2023</span>
+      <div>
+        <span class="pub-title">Unraveling the ARC Puzzle: Mimicking Human Solutions with Object-Centric Decision Transformer.</span>
+        <span class="pub-authors">Jaehyun Park†, Jaegyun Im†, Sanha Hwang†, <b>Mintaek Lim</b>†, Sabina Ualibekova, Sejin Kim, Sundong Kim.</span>
+        <span class="pub-venue">ICML Workshop on Interactive Learning with Implicit Human Feedback, 2023.</span>
+        <span class="pub-links"><a href="https://arxiv.org/abs/2306.08204">arXiv</a></span>
+      </div>
+    </li>
+  </ol>
+
+  <h3>Books</h3>
+  <ol class="pubs">
+    <li class="pub">
+      <span class="tag book">Book 2022</span>
+      <div>
+        <span class="pub-title" lang="ko">행복한 사람은 글 따위 쓰지 않는다고</span>
+        <span class="pub-gloss">[Happy People Don&rsquo;t Bother Writing].</span>
+        <span class="pub-authors"><b>Mintaek Lim</b>.</span>
+        <span class="pub-venue">BOOKK, 2022. Essay collection, in Korean. ISBN 9791137282902.</span>
+        <span class="pub-links"><a href="https://www.yes24.com/product/goods/109885777">YES24</a></span>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<footer>Last updated December 2026</footer>
+
+</body>
+</html>

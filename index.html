@@ -28,6 +28,7 @@
         <a href="#news">News</a>
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
+        <a href="assets/cv.pdf" target="_blank" rel="noopener">CV</a>
       </nav>
     </div>
   </header>
@@ -66,6 +67,7 @@
               <li><a href="https://scholar.google.com/citations?user=qbUwUoAAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
               <li><a href="https://dblp.org/pid/349/4875" target="_blank" rel="noopener">DBLP</a></li>
               <li><a href="mailto:victorlim@snu.ac.kr">Email</a></li>
+              <li><a href="assets/cv.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
             </ul>
           </div>
 
@@ -137,6 +139,7 @@
             <summary>Schema &amp; tips</summary>
             <pre>papers(title, authors, venue, year, track, first_author, keywords)
 
+-- track: 'main' | 'workshop' | 'book'
 -- operators: = != &lt; &gt; LIKE ILIKE IN AND OR NOT, ORDER BY, LIMIT
 -- e.g. SELECT * FROM papers WHERE authors LIKE '%Jaeyoung Do%' AND year &gt;= 2026;
 -- prefix with EXPLAIN or EXPLAIN ANALYZE to see the query plan
@@ -249,6 +252,21 @@
             </div>
           </li>
         </ol>
+
+        <h3 class="subhead">Books</h3>
+        <ol class="pubs">
+          <li class="pub" data-venue="Book" data-year="2022" data-track="book" data-first="true" data-keywords="Book, Korean">
+            <span class="venue venue-book">Book 2022</span>
+            <div class="pub-body">
+              <h4 class="pub-title"><span lang="ko">행복한 사람은 글 따위 쓰지 않는다고</span> <span class="pub-gloss">[Happy People Don&rsquo;t Bother Writing]</span></h4>
+              <p class="pub-authors"><span class="me">Mintaek Lim</span></p>
+              <p class="pub-venue">BOOKK, 2022 · in Korean · ISBN 9791137282902</p>
+              <ul class="pub-links">
+                <li><a href="https://www.yes24.com/product/goods/109885777" target="_blank" rel="noopener">YES24</a></li>
+              </ul>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -280,8 +298,8 @@
             <p class="edu-degree">Ph.D. Student</p>
             <ul>
               <li>Advisor: Prof. Jaeyoung Do</li>
+              <li>Research: Database Systems, Vector Databases, Retrieval Systems, and AI Data Infrastructure</li>
             </ul>
-            <p>Research: Database Systems, Vector Databases, Retrieval Systems, and AI Data Infrastructure.</p>
           </div>
 
           <div class="edu-item">
@@ -297,6 +315,12 @@
             </ul>
           </div>
         </div>
+
+        <h3 class="subhead">Honors &amp; Awards</h3>
+        <ul class="awards">
+          <li><span><strong>Graduation with Honors</strong>, Gwangju Institute of Science and Technology (GIST)</span><time>2024</time></li>
+          <li><span><strong>Best Research Award for Bachelors</strong>, GIST School of Electrical Engineering and Computer Science</span><time>Fall 2023</time></li>
+        </ul>
       </div>
     </section>
 

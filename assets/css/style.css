@@ -350,3 +350,12 @@ h1, h2, h3, h4 { line-height: 1.25; margin: 0; }
 .sql-empty { margin: 24px 0 0; font-family: var(--mono); font-size: 0.85rem; color: var(--text-muted); }
 
 .pub-kw { margin: 6px 0 0; font-size: 0.8rem; color: var(--text-muted); }
+
+/* ---------- Books / awards ---------- */
+.venue-book { background: var(--bg-soft); color: var(--text-muted); border: 1px solid var(--border); }
+.pub-gloss { font-weight: 400; color: var(--text-muted); }
+.awards { list-style: none; padding: 0; margin: 0; }
+.awards li { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; }
+.awards strong { font-weight: 600; }
+.awards time { color: var(--text-muted); font-size: 0.9rem; white-space: nowrap; }
+@media (max-width: 600px) { .awards li { flex-direction: column; gap: 0; } }
