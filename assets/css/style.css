@@ -353,7 +353,6 @@ h1, h2, h3, h4 { line-height: 1.25; margin: 0; }
 
 /* ---------- Books / awards ---------- */
 .venue-book { background: var(--bg-soft); color: var(--text-muted); border: 1px solid var(--border); }
-.pub-gloss { font-weight: 400; color: var(--text-muted); }
 .awards { list-style: none; padding: 0; margin: 0; }
 .awards li { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; }
 .awards strong { font-weight: 600; }
