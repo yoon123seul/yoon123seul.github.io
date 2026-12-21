@@ -1,12 +1,14 @@
-// Hero demo: graph-based ANN search.
-// Points live on a proximity graph. A beam search starts at a fixed entry
-// point and greedily expands toward the query vector, one hop at a time.
+// About-section background: graph-based ANN search.
+// Points live on a proximity graph that covers the whole section. A beam search
+// starts at a fixed entry point and greedily expands toward the query vector.
 (() => {
-  const stage = document.querySelector('.hero-stage');
+  const stage = document.querySelector('.hero');
   const canvas = document.getElementById('vecspace');
   if (!stage || !canvas || !canvas.getContext) return;
 
   const ctx = canvas.getContext('2d');
+  const column = stage.querySelector('.container');
+  const heroTop = stage.querySelector('.hero-stage');
   const ui = stage.querySelector('.vec-ui');
   const readout = document.getElementById('vec-readout');
   const buttons = [...stage.querySelectorAll('.vec-filter')];
@@ -16,25 +18,23 @@
   const K = 5;            // results returned
   const L = 10;           // beam width
   const M = 4;            // nearest-neighbor links per node
-  const STEP_MS = 110;    // animation speed: one expansion per step
   const HOLD_MS = 2200;   // pause on the finished result
+  const SIDE_MIN = 220;   // a side margin narrower than this is not used for auto queries
   const NAMES = ['text', 'image', 'audio'];
 
-  let W = 0, H = 0, P = [], adj = [], entry = 0, filter = -1, colors = {};
-  const q = { x: 0.72, y: 0.5 };
-  const target = { x: 0.72, y: 0.5 };
+  let W = 0, H = 0, P = [], adj = [], edges = [], entry = 0, filter = -1, colors = {};
+  let colL = 0, colR = 0; // text column, in canvas px
+  let topH = 0;           // height of the headline area, in canvas px
+  const q = { x: 0.8, y: 0.3 };
+  const target = { x: 0.8, y: 0.3 };
 
-  // search trace + animation state
-  let trace = null;           // { steps, seen, results, path }
-  let shown = 0;              // number of steps drawn so far
-  let mode = 'auto';          // 'auto' | 'hover'
-  let phase = 'move';         // auto: 'move' | 'search' | 'hold'
+  let trace = null, shown = 0, stepMs = 80;
+  let mode = 'auto', phase = 'move';
   let lastStep = 0, holdUntil = 0, lockUntil = 0, lastPointer = -1e9;
-  let raf = 0, visible = true, lastT = 0;
+  let raf = 0, visible = true, lastT = 0, built = false;
 
   ui.hidden = false;
 
-  // Seeded RNG so the layout is the same on every visit.
   let seed = 11;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
   const gauss = () => {
@@ -44,7 +44,7 @@
     return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
   };
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const narrow = () => W < 600;
+  const narrow = () => W < 700;
 
   function readColors() {
     const cs = getComputedStyle(document.documentElement);
@@ -52,60 +52,74 @@
     colors = { cat: [v('--c0'), v('--c1'), v('--c2')], accent: v('--accent'), muted: v('--text-muted'), bg: v('--bg'), text: v('--text') };
   }
 
+  // Dim the canvas behind the text column and fade it out at the bottom.
+  function updateMask() {
+    const r = stage.getBoundingClientRect();
+    const c = column.getBoundingClientRect();
+    colL = c.left - r.left + 24;
+    colR = c.right - r.left - 24;
+    topH = heroTop.offsetHeight;
+    const dim = narrow() ? 'rgba(0,0,0,.38)' : 'rgba(0,0,0,.3)';
+    const h = `linear-gradient(90deg, #000 0px, #000 ${colL - 90}px, ${dim} ${colL}px, ${dim} ${colR}px, #000 ${colR + 90}px, #000 100%)`;
+    const v = 'linear-gradient(180deg, #000 0%, #000 72%, transparent 100%)';
+    canvas.style.webkitMaskImage = canvas.style.maskImage = `${h}, ${v}`;
+    canvas.style.webkitMaskComposite = 'source-in';
+    canvas.style.maskComposite = 'intersect';
+  }
+
   // ---------- data + index ----------
   function build() {
     seed = 11;
-    const n = narrow() ? 120 : 260;
-    const clusters = Array.from({ length: 7 }, (_, i) => ({
-      x: 0.32 + rnd() * 0.64, y: 0.12 + rnd() * 0.76, s: 0.035 + rnd() * 0.05, c: i % 3,
+    const area = W * H;
+    const n = Math.round(narrow() ? clamp(area / 4200, 90, 220) : clamp(area / 3200, 260, 900));
+    const clusters = Array.from({ length: Math.max(6, Math.round(n / 32)) }, (_, i) => ({
+      x: 0.03 + rnd() * 0.94, y: 0.04 + rnd() * 0.88, s: 26 + rnd() * 46, c: i % 3,
     }));
     P = [];
     for (let i = 0; i < n; i++) {
       let x, y, c;
-      if (rnd() < 0.18) {
+      if (rnd() < 0.28) {
         x = rnd(); y = rnd(); c = Math.floor(rnd() * 3);
       } else {
         const cl = clusters[Math.floor(rnd() * clusters.length)];
-        x = cl.x + gauss() * cl.s;
-        y = cl.y + gauss() * cl.s * 1.4;
+        x = cl.x + (gauss() * cl.s) / W;
+        y = cl.y + (gauss() * cl.s * 1.2) / H;
         c = rnd() < 0.75 ? cl.c : Math.floor(rnd() * 3);
       }
-      P.push({ ox: clamp(x, 0.01, 0.99), oy: clamp(y, 0.03, 0.97), c, ph: rnd() * Math.PI * 2, sp: 0.6 + rnd() * 0.8 });
+      const bx = clamp(x, 0.005, 0.995) * W, by = clamp(y, 0.01, 0.99) * H;
+      P.push({ bx, by, x: bx, y: by, c, ph: rnd() * Math.PI * 2, sp: 0.6 + rnd() * 0.8 });
     }
-    for (const p of P) { p.bx = p.ox * W; p.by = p.oy * H; p.x = p.bx; p.y = p.by; }
 
-    // Entry point = medoid-ish node (closest to the centroid).
-    const cx = P.reduce((s, p) => s + p.bx, 0) / n;
-    const cy = P.reduce((s, p) => s + p.by, 0) / n;
+    // Entry point: in the right margin when there is room (so it is visible),
+    // otherwise inside the headline area so the search stays off the body text.
+    const right = W - colR;
+    const ex = right > SIDE_MIN ? colR + right * 0.45 : W * 0.78;
+    const ey = right > SIDE_MIN ? H * 0.28 : topH * 0.3;
     let best = 0, bd = Infinity;
-    P.forEach((p, i) => { const d = (p.bx - cx) ** 2 + (p.by - cy) ** 2; if (d < bd) { bd = d; best = i; } });
-    [P[0], P[best]] = [P[best], P[0]];
-    entry = 0;
+    P.forEach((p, i) => { const d = (p.bx - ex) ** 2 + (p.by - ey) ** 2; if (d < bd) { bd = d; best = i; } });
+    entry = best;
 
-    // Proximity graph: each node links to its M nearest neighbors (both ways),
-    // then disconnected clusters are bridged so every node is reachable.
+    // k-NN graph (both directions), then bridge components so every node is reachable.
     const d2 = (a, b) => (P[a].bx - P[b].bx) ** 2 + (P[a].by - P[b].by) ** 2;
     const sets = P.map(() => new Set());
     const link = (a, b) => { sets[a].add(b); sets[b].add(a); };
+    const dist = new Float64Array(n);
+    const idx = new Int32Array(n);
     for (let i = 0; i < n; i++) {
-      const near = [];
-      for (let j = 0; j < n; j++) if (j !== i) near.push([d2(i, j), j]);
-      near.sort((a, b) => a[0] - b[0]);
-      for (const [, j] of near.slice(0, M)) link(i, j);
+      for (let j = 0; j < n; j++) { dist[j] = j === i ? Infinity : d2(i, j); idx[j] = j; }
+      idx.sort((a, b) => dist[a] - dist[b]);
+      for (let k = 0; k < M; k++) link(i, idx[k]);
     }
-    for (;;) {
-      // label components by flood fill from each unlabeled node
-      const comp = new Array(n).fill(-1);
-      let nc = 0;
-      for (let s0 = 0; s0 < n; s0++) {
-        if (comp[s0] >= 0) continue;
-        const stack = [s0];
-        comp[s0] = nc;
-        while (stack.length) for (const v of sets[stack.pop()]) if (comp[v] < 0) { comp[v] = nc; stack.push(v); }
-        nc++;
-      }
-      if (nc === 1) break;
-      // bridge component 0 to its nearest outside node
+    const comp = new Int32Array(n).fill(-1);
+    let nc = 0;
+    for (let s0 = 0; s0 < n; s0++) {
+      if (comp[s0] >= 0) continue;
+      const stack = [s0];
+      comp[s0] = nc;
+      while (stack.length) for (const v of sets[stack.pop()]) if (comp[v] < 0) { comp[v] = nc; stack.push(v); }
+      nc++;
+    }
+    for (let left = nc - 1; left > 0; left--) {
       let bd2 = Infinity, ba = 0, bb = 0;
       for (let a = 0; a < n; a++) {
         if (comp[a] !== 0) continue;
@@ -116,33 +130,31 @@
         }
       }
       link(ba, bb);
+      const merged = comp[bb];
+      for (let i = 0; i < n; i++) if (comp[i] === merged) comp[i] = 0;
     }
     adj = sets.map((st) => [...st]);
     edges = [];
-    const seen = new Set();
-    adj.forEach((list, i) => list.forEach((j) => {
-      const key = i < j ? i * 10000 + j : j * 10000 + i;
-      if (!seen.has(key)) { seen.add(key); edges.push([i, j]); }
-    }));
+    adj.forEach((list, i) => list.forEach((j) => { if (i < j) edges.push([i, j]); }));
+    built = true;
   }
-  let edges = [];
 
   // ---------- beam search (records every expansion) ----------
   function beamSearch(qx, qy) {
     const dist = (i) => (P[i].bx - qx) ** 2 + (P[i].by - qy) ** 2;
-    const seen = new Map([[entry, { d: dist(entry), parent: -1, at: 0 }]]);
+    const seen = new Map([[entry, { d: dist(entry), parent: -1 }]]);
     const expanded = new Set();
     let beam = [entry];
     const steps = [];
     let comps = 1;
-    while (steps.length < 80) {
+    while (steps.length < 500) {
       const cur = beam.find((i) => !expanded.has(i));
       if (cur === undefined) break;
       expanded.add(cur);
       const found = [];
       for (const nb of adj[cur]) {
         if (seen.has(nb)) continue;
-        seen.set(nb, { d: dist(nb), parent: cur, at: steps.length + 1 });
+        seen.set(nb, { d: dist(nb), parent: cur });
         comps++;
         found.push(nb);
       }
@@ -161,19 +173,20 @@
   function search(animated) {
     trace = beamSearch(q.x * W, q.y * H);
     shown = animated && !reduceMotion.matches ? 0 : trace.steps.length;
+    stepMs = clamp(3200 / Math.max(1, trace.steps.length), 22, 110); // whole replay takes ~3 s
     lastStep = performance.now();
   }
 
   // ---------- drawing ----------
   function dot(x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); }
-  function line(a, b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
 
   function draw(t) {
+    if (!built) return;
     const still = reduceMotion.matches;
     for (const p of P) {
       const a = still ? 0 : t * 0.00025 * p.sp + p.ph;
-      p.x = p.bx + Math.sin(a) * 0.004 * W;
-      p.y = p.by + Math.cos(a * 1.3) * 0.006 * H;
+      p.x = p.bx + Math.sin(a) * 5;
+      p.y = p.by + Math.cos(a * 1.3) * 5;
     }
     const Q = { x: q.x * W, y: q.y * H };
     ctx.clearRect(0, 0, W, H);
@@ -181,16 +194,17 @@
     // graph
     ctx.lineWidth = 1;
     ctx.strokeStyle = colors.muted;
-    ctx.globalAlpha = 0.08;
+    ctx.globalAlpha = 0.09;
     ctx.beginPath();
     for (const [i, j] of edges) { ctx.moveTo(P[i].x, P[i].y); ctx.lineTo(P[j].x, P[j].y); }
     ctx.stroke();
 
-    // points
-    for (const p of P) {
-      ctx.globalAlpha = filter < 0 || p.c === filter ? 0.55 : 0.12;
-      ctx.fillStyle = colors.cat[p.c];
-      dot(p.x, p.y, 2.2);
+    // points, batched by color
+    for (let c = 0; c < 3; c++) {
+      ctx.globalAlpha = filter < 0 || filter === c ? 0.55 : 0.12;
+      ctx.fillStyle = colors.cat[c];
+      ctx.beginPath();
+      for (const p of P) if (p.c === c) { ctx.moveTo(p.x + 2.1, p.y); ctx.arc(p.x, p.y, 2.1, 0, Math.PI * 2); }
       ctx.fill();
     }
 
@@ -199,39 +213,46 @@
       // search tree: edges from each expanded node to what it discovered
       ctx.strokeStyle = colors.accent;
       ctx.lineWidth = 1;
-      ctx.globalAlpha = 0.22;
-      for (let s = 0; s < shown; s++) for (const nb of trace.steps[s].found) line(P[trace.steps[s].cur], P[nb]);
+      ctx.globalAlpha = 0.25;
+      ctx.beginPath();
+      for (let s = 0; s < shown; s++) {
+        const a = P[trace.steps[s].cur];
+        for (const nb of trace.steps[s].found) { ctx.moveTo(a.x, a.y); ctx.lineTo(P[nb].x, P[nb].y); }
+      }
+      ctx.stroke();
 
       // expanded nodes
       ctx.fillStyle = colors.accent;
       ctx.globalAlpha = 0.85;
-      for (let s = 0; s < shown; s++) { const p = P[trace.steps[s].cur]; dot(p.x, p.y, 3); ctx.fill(); }
+      ctx.beginPath();
+      for (let s = 0; s < shown; s++) { const p = P[trace.steps[s].cur]; ctx.moveTo(p.x + 3, p.y); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); }
+      ctx.fill();
 
       if (!done) {
-        // current beam + the node about to be expanded
         const beam = shown > 0 ? trace.steps[shown - 1].beam : [entry];
         ctx.strokeStyle = colors.accent;
         ctx.lineWidth = 1.2;
         ctx.globalAlpha = 0.55;
         for (const i of beam) { dot(P[i].x, P[i].y, 6); ctx.stroke(); }
-        const next = trace.steps[shown].cur;
+        const next = P[trace.steps[shown].cur];
         ctx.globalAlpha = 0.9;
         ctx.lineWidth = 2;
-        dot(P[next].x, P[next].y, 8);
+        dot(next.x, next.y, 8);
         ctx.stroke();
       } else {
-        // greedy route from the entry point to the best result
+        // route from the entry point to the best result
         ctx.strokeStyle = colors.accent;
         ctx.lineWidth = 2.2;
         ctx.globalAlpha = 0.9;
         ctx.beginPath();
         trace.path.forEach((i, k) => (k ? ctx.lineTo(P[i].x, P[i].y) : ctx.moveTo(P[i].x, P[i].y)));
         ctx.stroke();
-        // results
         ctx.lineWidth = 1;
         ctx.globalAlpha = 0.45;
         ctx.setLineDash([2, 4]);
-        for (const i of trace.results) line(Q, P[i]);
+        ctx.beginPath();
+        for (const i of trace.results) { ctx.moveTo(Q.x, Q.y); ctx.lineTo(P[i].x, P[i].y); }
+        ctx.stroke();
         ctx.setLineDash([]);
         ctx.globalAlpha = 1;
         for (const i of trace.results) {
@@ -245,7 +266,9 @@
       }
     }
 
-    // entry point marker
+    ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+
+    // entry point
     const E = P[entry];
     ctx.globalAlpha = 1;
     ctx.strokeStyle = colors.text;
@@ -256,10 +279,9 @@
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = colors.muted;
-    ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
     ctx.fillText('entry', E.x + 10, E.y - 8);
 
-    // query marker
+    // query
     ctx.strokeStyle = colors.accent;
     ctx.lineWidth = 2;
     dot(Q.x, Q.y, 7);
@@ -271,7 +293,6 @@
     ctx.fillStyle = colors.accent;
     ctx.fillText('query', Q.x + 10, Q.y + 16);
 
-    // readout
     if (trace) {
       const s = Math.min(shown, trace.steps.length);
       const comps = s ? trace.steps[s - 1].comps : 1;
@@ -282,26 +303,37 @@
   }
 
   // ---------- loop ----------
+  // Auto queries land in the side margins when they are wide enough, so the search
+  // is visible without crossing the text; otherwise anywhere.
   function pickTarget() {
-    target.x = narrow() ? 0.15 + Math.random() * 0.7 : 0.45 + Math.random() * 0.5;
-    target.y = 0.15 + Math.random() * 0.7;
+    const left = colL, right = W - colR;
+    let x;
+    if (Math.max(left, right) > SIDE_MIN) {
+      const useLeft = left > SIDE_MIN && (right <= SIDE_MIN || Math.random() < left / (left + right));
+      x = useLeft ? 30 + Math.random() * (left - 90) : colR + 60 + Math.random() * (right - 90);
+      target.y = 0.08 + Math.random() * 0.62;
+    } else {
+      x = W * (0.1 + Math.random() * 0.8);
+      target.y = ((0.08 + Math.random() * 0.8) * topH) / H;
+    }
+    target.x = x / W;
   }
 
   function frame(t) {
     lastT = t;
+    if (!built) { raf = requestAnimationFrame(frame); return; }
     if (mode === 'hover' && t - lastPointer > 3000) { mode = 'auto'; phase = 'hold'; holdUntil = t + 400; }
-
     if (mode === 'auto') {
       if (phase === 'move') {
-        q.x += (target.x - q.x) * 0.07;
-        q.y += (target.y - q.y) * 0.07;
+        q.x += (target.x - q.x) * 0.06;
+        q.y += (target.y - q.y) * 0.06;
         if (Math.hypot((target.x - q.x) * W, (target.y - q.y) * H) < 1.5) {
           q.x = target.x; q.y = target.y;
           search(true);
           phase = 'search';
         }
       } else if (phase === 'search') {
-        if (t - lastStep > STEP_MS) { shown++; lastStep = t; }
+        while (t - lastStep > stepMs && shown < trace.steps.length) { shown++; lastStep += stepMs; }
         if (shown >= trace.steps.length) { phase = 'hold'; holdUntil = t + HOLD_MS; }
       } else if (phase === 'hold' && t > holdUntil) {
         pickTarget();
@@ -315,10 +347,12 @@
   function update() {
     cancelAnimationFrame(raf);
     raf = 0;
+    if (!built) return;
     if (reduceMotion.matches) { search(false); draw(0); return; }
     if (visible && !document.hidden) raf = requestAnimationFrame(frame);
   }
 
+  let resizeTimer = 0;
   function resize() {
     const r = stage.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -326,7 +360,9 @@
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    updateMask();
     build();
+    if (!trace) { pickTarget(); q.x = target.x; q.y = target.y; }
     search(false);
     draw(lastT);
   }
@@ -339,22 +375,22 @@
     lastPointer = performance.now();
   }
 
-  // Hover: the finished search follows the cursor.
   stage.addEventListener('pointermove', (e) => {
+    if (!built) return;
     if (e.pointerType !== 'mouse' || performance.now() < lockUntil) return;
     toQuery(e);
     mode = 'hover';
     search(false);
     if (reduceMotion.matches) draw(0);
   });
-  // Click / tap: replay the search step by step from the entry point.
   stage.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button, a')) return;
+    if (!built) return;
+    if (e.target.closest('button, a, input')) return;
     toQuery(e);
     mode = 'auto';
     phase = 'search';
     search(true);
-    lockUntil = performance.now() + trace.steps.length * STEP_MS + 1200;
+    lockUntil = performance.now() + trace.steps.length * stepMs + 1200;
     if (reduceMotion.matches) draw(0);
   });
 
@@ -370,13 +406,13 @@
   );
 
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(stage);
-  new ResizeObserver(resize).observe(stage);
+  new ResizeObserver(() => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { resize(); update(); }, built ? 150 : 0);
+  }).observe(stage);
   document.addEventListener('visibilitychange', update);
   reduceMotion.addEventListener('change', update);
   darkScheme.addEventListener('change', () => { readColors(); draw(lastT); });
 
   readColors();
-  resize();
-  pickTarget();
-  update();
 })();

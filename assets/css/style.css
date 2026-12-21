@@ -97,7 +97,8 @@ h1, h2, h3, h4 { line-height: 1.25; margin: 0; }
 .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
 /* ---------- Hero ---------- */
-.hero { padding: 0 0 56px; }
+.hero { position: relative; overflow: hidden; touch-action: pan-y; padding: 0 0 56px; }
+.hero > .container { position: relative; }
 
 .eyebrow {
   margin: 0 0 14px;
@@ -274,16 +275,9 @@ h1, h2, h3, h4 { line-height: 1.25; margin: 0; }
 @media (max-width: 820px) { .avatar { width: 128px; height: 128px; } }
 
 /* ---------- Hero: vector space demo ---------- */
-.hero-stage {
-  position: relative; overflow: hidden;
-  padding: 88px 0 48px; min-height: 480px;
-  touch-action: pan-y;
-}
-#vecspace {
-  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
-  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.28) 0%, rgba(0,0,0,.28) 30%, #000 72%);
-          mask-image: linear-gradient(90deg, rgba(0,0,0,.28) 0%, rgba(0,0,0,.28) 30%, #000 72%);
-}
+.hero-stage { position: relative; padding: 88px 0 48px; min-height: 440px; }
+/* The mask (dim behind the text column, fade at the bottom) is set from vecspace.js. */
+#vecspace { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hero-text { position: relative; }
 
 .vec-ui { margin-top: 40px; font-family: var(--mono); font-size: 0.8rem; color: var(--text-muted); }
@@ -304,11 +298,7 @@ h1, h2, h3, h4 { line-height: 1.25; margin: 0; }
 .vec-readout { margin: 10px 0 0; font-variant-numeric: tabular-nums; min-height: 1.4em; }
 
 @media (max-width: 600px) {
-  .hero-stage { padding: 56px 0 36px; min-height: 440px; }
-  #vecspace {
-    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,.55) 100%);
-            mask-image: linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,.55) 100%);
-  }
+  .hero-stage { padding: 56px 0 36px; min-height: 400px; }
 }
 
 /* ---------- Publications: SQL console ---------- */
