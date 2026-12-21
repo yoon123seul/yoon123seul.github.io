@@ -12,11 +12,15 @@
   const ui = stage.querySelector('.vec-ui');
   const readout = document.getElementById('vec-readout');
   const buttons = [...stage.querySelectorAll('.vec-filter')];
+  const steppers = [...stage.querySelectorAll('.vec-step')];
+  const outL = document.getElementById('vec-L');
+  const outK = document.getElementById('vec-K');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const darkScheme = matchMedia('(prefers-color-scheme: dark)');
 
-  const K = 5;            // results returned
-  const L = 10;           // beam width
+  let K = 5;              // results returned (user adjustable, K <= L)
+  let L = 10;             // beam width (user adjustable)
+  const L_MAX = 32, K_MAX = 16;
   const M = 4;            // nearest-neighbor links per node
   const HOLD_MS = 2200;   // pause on the finished result
   const SIDE_MIN = 220;   // a side margin narrower than this is not used for auto queries
@@ -161,10 +165,9 @@
       beam = [...beam, ...found].sort((a, b) => seen.get(a).d - seen.get(b).d).slice(0, L);
       steps.push({ cur, found, beam, comps });
     }
-    const results = [...seen.keys()]
-      .filter((i) => filter < 0 || P[i].c === filter)
-      .sort((a, b) => seen.get(a).d - seen.get(b).d)
-      .slice(0, K);
+    // Results are the top-k of the final beam, so a narrow beam or a selective
+    // filter can return fewer than k matches (as in real filtered ANN search).
+    const results = beam.filter((i) => filter < 0 || P[i].c === filter).slice(0, K);
     const path = [];
     for (let i = results[0]; i !== undefined && i !== -1; i = seen.get(i).parent) path.push(i);
     return { steps, seen, results, path };
@@ -173,7 +176,7 @@
   function search(animated) {
     trace = beamSearch(q.x * W, q.y * H);
     shown = animated && !reduceMotion.matches ? 0 : trace.steps.length;
-    stepMs = clamp(3200 / Math.max(1, trace.steps.length), 22, 110); // whole replay takes ~3 s
+    stepMs = clamp(5500 / Math.max(1, trace.steps.length), 45, 170); // whole replay takes ~5.5 s
     lastStep = performance.now();
   }
 
@@ -297,7 +300,8 @@
       const s = Math.min(shown, trace.steps.length);
       const comps = s ? trace.steps[s - 1].comps : 1;
       const f = filter < 0 ? 'any' : NAMES[filter];
-      const text = `beam width L = ${L} · k = ${K} · modality = ${f} · hops ${s} · distance computations ${comps}/${P.length}`;
+      const found = s >= trace.steps.length ? ` · results ${trace.results.length}/${K}` : '';
+      const text = `modality = ${f} · hops ${s} · distance computations ${comps}/${P.length}${found}`;
       if (readout.textContent !== text) readout.textContent = text;
     }
   }
@@ -404,6 +408,29 @@
       if (reduceMotion.matches) draw(0);
     })
   );
+
+  function syncParams() {
+    outL.value = outL.textContent = L;
+    outK.value = outK.textContent = K;
+    for (const b of steppers) {
+      const d = +b.dataset.delta;
+      b.disabled = b.dataset.param === 'L' ? (d < 0 ? L <= 1 : L >= L_MAX) : (d < 0 ? K <= 1 : K >= K_MAX);
+    }
+  }
+  steppers.forEach((b) =>
+    b.addEventListener('click', () => {
+      const d = +b.dataset.delta;
+      if (b.dataset.param === 'L') { L = clamp(L + d, 1, L_MAX); K = Math.min(K, L); }
+      else { K = clamp(K + d, 1, K_MAX); L = Math.max(L, K); }
+      syncParams();
+      if (!built) return;
+      const animate = mode === 'auto' && !reduceMotion.matches;
+      search(animate);
+      if (animate) phase = 'search';
+      if (reduceMotion.matches) draw(0);
+    })
+  );
+  syncParams();
 
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(stage);
   new ResizeObserver(() => {
