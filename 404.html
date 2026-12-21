@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · Mintaek Lim</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <style>
+    .nf { min-height: 100vh; display: flex; align-items: center; }
+    .nf-code { font-family: var(--serif); font-size: clamp(3rem, 10vw, 5.5rem); font-weight: 600; margin: 0 0 8px; color: var(--text); }
+    .nf-term {
+      margin: 24px 0 28px; padding: 18px 20px; overflow-x: auto;
+      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 8px;
+      font-family: var(--mono); font-size: 0.88rem; line-height: 1.7; white-space: pre;
+    }
+    .nf-prompt { color: var(--accent); font-weight: 600; }
+    .nf-err { color: var(--err); }
+    .nf-muted { color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <main class="nf">
+    <div class="container">
+      <p class="nf-code">404</p>
+      <div class="nf-term" role="img" aria-label="Error: this page does not exist."><span class="nf-prompt">papers=#</span> SELECT * FROM "<span id="nf-path">/</span>";
+<span class="nf-err">ERROR:  relation "<span id="nf-path2">/</span>" does not exist</span>
+<span class="nf-muted">HINT:  Perhaps you meant the homepage. Try \q</span></div>
+      <a class="button" href="/">\q &nbsp;Back to homepage</a>
+    </div>
+  </main>
+  <script>
+    let path = location.pathname;
+    try { path = decodeURIComponent(path); } catch (e) {}
+    document.getElementById('nf-path').textContent = path;
+    document.getElementById('nf-path2').textContent = path;
+  </script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mintaek Lim — Data Systems for AI</title>
+  <meta name="description" content="Mintaek Lim is a Ph.D. student at Seoul National University working on data systems for AI: vector databases, heterogeneous retrieval, and retrieval query processing.">
+  <meta name="author" content="Mintaek Lim">
+  <meta property="og:title" content="Mintaek Lim — Data Systems for AI">
+  <meta property="og:description" content="Building Next-Generation Data Systems for AI. Ph.D. student at Seoul National University.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Mintaek Lim</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#news">News</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO / ABOUT ============ -->
+    <section id="about" class="hero">
+      <div class="hero-stage">
+        <canvas id="vecspace" aria-hidden="true"></canvas>
+        <div class="container hero-text" id="top">
+          <p class="eyebrow">Data Systems for AI</p>
+          <h1 class="headline">Building Next-Generation Data Systems for AI</h1>
+
+          <div class="vec-ui" hidden>
+            <div class="vec-controls" role="group" aria-label="Filter for the nearest-neighbor demo">
+              <span class="vec-label">WHERE modality =</span>
+              <button type="button" class="vec-filter" data-filter="-1" aria-pressed="true">any</button>
+              <button type="button" class="vec-filter" data-filter="0" aria-pressed="false"><i class="dot dot-0"></i>text</button>
+              <button type="button" class="vec-filter" data-filter="1" aria-pressed="false"><i class="dot dot-1"></i>image</button>
+              <button type="button" class="vec-filter" data-filter="2" aria-pressed="false"><i class="dot dot-2"></i>audio</button>
+            </div>
+            <p class="vec-readout" id="vec-readout">k = 8</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+
+        <div class="profile">
+          <div class="profile-id">
+            <img class="avatar" src="assets/profile.jpg" alt="Photo of Mintaek Lim" width="160" height="160">
+            <h2 class="name">Mintaek Lim <span class="name-ko" lang="ko">임민택</span></h2>
+            <p class="position">Ph.D. Student, Seoul National University</p>
+            <p class="area">Database Systems &amp; Artificial Intelligence</p>
+            <ul class="profile-links">
+              <li><a href="https://scholar.google.com/citations?user=qbUwUoAAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+              <li><a href="https://dblp.org/pid/349/4875" target="_blank" rel="noopener">DBLP</a></li>
+              <li><a href="mailto:victorlim@snu.ac.kr">Email</a></li>
+            </ul>
+          </div>
+
+          <div class="bio">
+            <p>I am a Ph.D. student at Seoul National University, advised by Prof. Jaeyoung Do, working at the intersection of database systems and artificial intelligence.</p>
+            <p>My research focuses on building next-generation data systems for AI, with particular interests in <strong>vector databases</strong>, <strong>heterogeneous retrieval</strong>, <strong>query processing</strong>, and <strong>retrieval optimization</strong>. I aim to extend fundamental database principles to emerging AI workloads and develop efficient, scalable, and intelligent data infrastructure.</p>
+            <p>Before joining SNU, I received my bachelor's degree from the Gwangju Institute of Science and Technology (GIST), where I worked on abstract reasoning, symbolic AI, and knowledge graph-based reasoning under the supervision of Prof. Sundong Kim.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESEARCH ============ -->
+    <section id="research" class="section">
+      <div class="container">
+        <h2 class="section-title">Research</h2>
+        <p class="lead">My research explores how fundamental database principles, including indexing, federation, query planning, optimization, and execution, can be extended to modern AI-driven retrieval workloads.</p>
+
+        <div class="directions">
+          <article class="direction">
+            <span class="direction-num">01</span>
+            <h3>Retrieval Indexing and Evaluation</h3>
+            <p>Understanding modern retrieval workloads and developing realistic benchmarks and efficient retrieval mechanisms.</p>
+          </article>
+          <article class="direction">
+            <span class="direction-num">02</span>
+            <h3>Heterogeneous Retrieval and Federation</h3>
+            <p>Enabling seamless retrieval across independently constructed data systems and incompatible embedding spaces.</p>
+          </article>
+          <article class="direction">
+            <span class="direction-num">03</span>
+            <h3>Retrieval Query Processing and Optimization</h3>
+            <p>Reformulating AI retrieval as a query processing problem through structured retrieval plans and adaptive execution.</p>
+          </article>
+        </div>
+
+        <h3 class="subhead">Research Interests</h3>
+        <ul class="tags">
+          <li>Vector Databases &amp; ANN Search</li>
+          <li>Heterogeneous &amp; Federated Retrieval</li>
+          <li>Query Processing &amp; Optimization</li>
+          <li>Retrieval-Augmented Generation</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ PUBLICATIONS ============ -->
+    <section id="publications" class="section">
+      <div class="container">
+        <h2 class="section-title">Publications</h2>
+        <p class="note"><span class="me-sample">Bold</span> = me · † equal contribution · Full list on <a href="https://scholar.google.com/citations?user=qbUwUoAAAAAJ" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://dblp.org/pid/349/4875" target="_blank" rel="noopener">DBLP</a>.</p>
+
+        <div class="sql" id="paper-sql" hidden>
+          <div class="sql-chips" role="group" aria-label="Example queries">
+            <button type="button" class="sql-chip" data-q="SELECT * FROM papers ORDER BY year DESC;">All</button>
+            <button type="button" class="sql-chip" data-q="SELECT * FROM papers WHERE first_author = TRUE;">First-author</button>
+            <button type="button" class="sql-chip" data-q="SELECT * FROM papers WHERE venue = 'VLDB';">VLDB</button>
+            <button type="button" class="sql-chip" data-q="SELECT * FROM papers WHERE venue = 'ICLR';">ICLR</button>
+            <button type="button" class="sql-chip" data-q="SELECT * FROM papers WHERE keywords ILIKE '%vector%' OR keywords ILIKE '%ANN%';">Vector search</button>
+            <button type="button" class="sql-chip" data-q="SELECT * FROM papers WHERE track = 'workshop';">Workshops</button>
+          </div>
+          <form class="sql-console" autocomplete="off">
+            <label for="sql-input" class="sql-prompt">papers=#</label>
+            <input id="sql-input" class="sql-input" type="text" spellcheck="false" autocapitalize="off" value="SELECT * FROM papers ORDER BY year DESC;" aria-describedby="sql-status">
+          </form>
+          <p class="sql-status" id="sql-status" role="status"></p>
+          <pre class="sql-plan" hidden></pre>
+          <details class="sql-schema">
+            <summary>Schema &amp; tips</summary>
+            <pre>papers(title, authors, venue, year, track, first_author, keywords)
+
+-- operators: = != &lt; &gt; LIKE ILIKE IN AND OR NOT, ORDER BY, LIMIT
+-- e.g. SELECT * FROM papers WHERE authors LIKE '%Jaeyoung Do%' AND year &gt;= 2026;
+-- prefix with EXPLAIN or EXPLAIN ANALYZE to see the query plan
+-- or just type words for a plain keyword search</pre>
+          </details>
+          <p class="sql-empty" hidden>(0 rows): no papers match this query.</p>
+        </div>
+
+        <h3 class="subhead">Conference &amp; Journal Papers</h3>
+        <ol class="pubs">
+          <li class="pub" data-venue="VLDB" data-year="2027" data-track="main" data-first="true" data-keywords="Vector Databases, Federated Retrieval, Embedding Alignment">
+            <span class="venue venue-main">VLDB 2027</span>
+            <div class="pub-body">
+              <h4 class="pub-title">Federated Vector Retrieval across Heterogeneous VectorDBs</h4>
+              <p class="pub-authors"><span class="me">Mintaek Lim</span>, Sieun Hyeon, Geon Choi, Jaeyoung Do</p>
+              <p class="pub-venue">Proceedings of the VLDB Endowment (PVLDB)</p>
+              <p class="pub-desc">We introduce HVMap, a migration-free compatibility layer for federated retrieval across heterogeneous vector databases, enabling cross-space retrieval while preserving existing vector indexes.</p>
+              <p class="pub-kw">Vector Databases · Federated Retrieval · Embedding Alignment</p>
+              <ul class="pub-links">
+                <li><a href="https://arxiv.org/abs/2611.01514" target="_blank" rel="noopener">Paper</a></li>
+                <li><a href="https://doi.org/10.14778/3860016.3860050" target="_blank" rel="noopener">DOI</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="pub" data-venue="ICLR" data-year="2027" data-track="main" data-first="false" data-keywords="Foundation Models, Masked Diffusion, Omnimodal AI">
+            <span class="venue venue-main">ICLR 2027</span>
+            <div class="pub-body">
+              <h4 class="pub-title">Dynin-Omni: Omnimodal Unified Large Diffusion Language Model</h4>
+              <p class="pub-authors">Jaeik Kim, Woojin Kim, Jihwan Hong, Yejoon Lee, Sieun Hyeon, <span class="me">Mintaek Lim</span>, Yunseok Han, Dogeun Kim, Hoeun Lee, Hyeonggeun Kim, Jinhyeok Kim, Jaeyoung Do</p>
+              <p class="pub-venue">International Conference on Learning Representations (ICLR)</p>
+              <p class="pub-desc">An 8B-scale native omnimodal masked-diffusion model that unifies text, image, video understanding, and speech within a shared token-level architecture.</p>
+              <p class="pub-kw">Foundation Models · Masked Diffusion · Omnimodal AI</p>
+              <ul class="pub-links">
+                <li><a href="https://arxiv.org/abs/2604.00007" target="_blank" rel="noopener">Paper</a></li>
+                <li><a href="https://dynin.ai/omni/" target="_blank" rel="noopener">Project</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="pub" data-venue="ICLR" data-year="2027" data-track="main" data-first="false" data-keywords="Multimodal Benchmarking, Omnimodal Generation, AI Evaluation">
+            <span class="venue venue-main">ICLR 2027</span>
+            <div class="pub-body">
+              <h4 class="pub-title">What Comes Next? Omni-StoryBench for Evaluating Story-Grounded Omnimodal Generation</h4>
+              <p class="pub-authors">Sieun Hyeon, Yejoon Lee, <span class="me">Mintaek Lim</span>, Woojin Kim, Jaeik Kim, Jaeyoung Do</p>
+              <p class="pub-venue">International Conference on Learning Representations (ICLR)</p>
+              <p class="pub-desc">A story-grounded benchmark for evaluating coherent generation across text, images, and speech, featuring 900 validated story transitions and 32 system configurations.</p>
+              <p class="pub-kw">Multimodal Benchmarking · Omnimodal Generation · AI Evaluation</p>
+              <ul class="pub-links">
+                <li><a href="https://arxiv.org/abs/2609.37317" target="_blank" rel="noopener">Paper</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="pub" data-venue="ICLR" data-year="2027" data-track="main" data-first="false" data-keywords="Retrieval-Augmented Prediction, Time-Series Forecasting, Medical AI">
+            <span class="venue venue-main">ICLR 2027</span>
+            <div class="pub-body">
+              <h4 class="pub-title">Where Is the Patient Heading? Multi-Path Forecast-Aware Mortality Prediction in the ICU</h4>
+              <p class="pub-authors">Sunghwan Steve Cho, <span class="me">Mintaek Lim</span>, Yohan Lee, Taehoon Ko, Jaeyoung Do</p>
+              <p class="pub-venue">International Conference on Learning Representations (ICLR)</p>
+              <p class="pub-desc">We introduce TRACE, a retrieval-augmented clinical prediction framework combining physiological quantile forecasting and retrieved outcomes from similar patients for ICU mortality prediction.</p>
+              <p class="pub-kw">Retrieval-Augmented Prediction · Time-Series Forecasting · Medical AI</p>
+            </div>
+          </li>
+
+          <li class="pub" data-venue="VLDB" data-year="2026" data-track="main" data-first="true" data-keywords="Filtered ANN, Vector Search, Benchmarking">
+            <span class="venue venue-main">VLDB 2026</span>
+            <div class="pub-body">
+              <h4 class="pub-title">Revisiting Filtered ANN Benchmarks: A Hardness-Controlled Benchmark Generator for Realistic Evaluation</h4>
+              <p class="pub-authors"><span class="me">Mintaek Lim</span>, Dogeun Kim, Minwoo Kim, Jaeyoung Do</p>
+              <p class="pub-venue">Proceedings of the VLDB Endowment (PVLDB)</p>
+              <p class="pub-desc">A hardness-controlled benchmark generation framework for realistic and systematic evaluation of filtered approximate nearest neighbor search.</p>
+              <p class="pub-kw">Filtered ANN · Vector Search · Benchmarking</p>
+              <ul class="pub-links">
+                <li><a href="https://arxiv.org/abs/2606.14193" target="_blank" rel="noopener">Paper</a></li>
+                <li><a href="https://doi.org/10.14778/3828612.3828630" target="_blank" rel="noopener">DOI</a></li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+
+        <h3 class="subhead">Workshop Papers</h3>
+        <ol class="pubs">
+          <li class="pub" data-venue="IJCAI-LNSAI" data-year="2024" data-track="workshop" data-first="true" data-keywords="Symbolic AI, Abductive Reasoning, Knowledge Graphs, ARC">
+            <span class="venue venue-ws">IJCAI-LNSAI 2024</span>
+            <div class="pub-body">
+              <h4 class="pub-title">Abductive Symbolic Solver on Abstraction and Reasoning Corpus</h4>
+              <p class="pub-authors"><span class="me">Mintaek Lim</span>†, Seokki Lee†, Liyew Woletemaryam Abitew, Sundong Kim</p>
+              <p class="pub-venue">First International Workshop on Logical Foundations of Neuro-Symbolic AI, co-located with IJCAI 2024</p>
+              <p class="pub-desc">A symbolic reasoning framework for solving ARC tasks through abductive reasoning, knowledge graph representations, and domain-specific languages.</p>
+              <p class="pub-kw">Symbolic AI · Abductive Reasoning · Knowledge Graphs · ARC</p>
+              <ul class="pub-links">
+                <li><a href="https://arxiv.org/abs/2411.18158" target="_blank" rel="noopener">Paper</a></li>
+                <li><a href="https://ceur-ws.org/Vol-3819/" target="_blank" rel="noopener">Proceedings</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="pub" data-venue="ICML Workshop" data-year="2023" data-track="workshop" data-first="true" data-keywords="Abstract Reasoning, Decision Transformer, Human Learning">
+            <span class="venue venue-ws">ICML Workshop 2023</span>
+            <div class="pub-body">
+              <h4 class="pub-title">Unraveling the ARC Puzzle: Mimicking Human Solutions with Object-Centric Decision Transformer</h4>
+              <p class="pub-authors">Jaehyun Park†, Jaegyun Im†, Sanha Hwang†, <span class="me">Mintaek Lim</span>†, Sabina Ualibekova, Sejin Kim, Sundong Kim</p>
+              <p class="pub-venue">ICML Workshop on Interactive Learning with Implicit Human Feedback, 2023</p>
+              <p class="pub-desc">An object-centric decision transformer approach to abstract visual reasoning inspired by human problem-solving behavior.</p>
+              <p class="pub-kw">Abstract Reasoning · Decision Transformer · Human Learning</p>
+              <ul class="pub-links">
+                <li><a href="https://arxiv.org/abs/2306.08204" target="_blank" rel="noopener">Paper</a></li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ NEWS ============ -->
+    <section id="news" class="section">
+      <div class="container">
+        <h2 class="section-title">News</h2>
+        <ul class="news">
+          <li><time>Dec 2026</time><span>Three co-authored papers have been accepted to <strong>ICLR 2027</strong>.</span></li>
+          <li><time>2026</time><span>Our paper on federated vector retrieval across heterogeneous VectorDBs has been accepted to <strong>VLDB 2027</strong>.</span></li>
+          <li><time>2026</time><span>Our paper on realistic filtered ANN benchmarking has been accepted to <strong>VLDB 2026</strong>.</span></li>
+          <li><time>Aug 2024</time><span>Our paper on abductive symbolic reasoning was presented at the LNSAI Workshop at <strong>IJCAI 2024</strong>.</span></li>
+          <li><time>2024</time><span>Completed my bachelor's degree at GIST.</span></li>
+          <li><time>Jul 2023</time><span>Our work on object-centric decision transformers for ARC was presented at an <strong>ICML 2023</strong> workshop.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section id="education" class="section">
+      <div class="container">
+        <h2 class="section-title">Education</h2>
+        <div class="edu">
+          <div class="edu-item">
+            <div class="edu-head">
+              <h3>Seoul National University (SNU)</h3>
+              <span class="edu-date">Fall 2024 – Present</span>
+            </div>
+            <p class="edu-degree">Ph.D. Student</p>
+            <ul>
+              <li>Advisor: Prof. Jaeyoung Do</li>
+            </ul>
+            <p>Research: Database Systems, Vector Databases, Retrieval Systems, and AI Data Infrastructure.</p>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-head">
+              <h3>Gwangju Institute of Science and Technology (GIST)</h3>
+              <span class="edu-date">2024</span>
+            </div>
+            <p class="edu-degree">B.S., School of Electrical Engineering and Computer Science</p>
+            <ul>
+              <li>Advisor: Prof. Sundong Kim</li>
+              <li>Thesis: <a href="https://sundong.kim/assets/pdf/thesis-students/MintaekLim_GIST_BS_Thesis.pdf" target="_blank" rel="noopener"><em>Abductive Symbolic Solver on Abstraction and Reasoning Corpus</em></a></li>
+              <li>Research: Symbolic AI, Abstract Reasoning, Knowledge Graphs, and Neuro-Symbolic AI</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <p>I am happy to discuss research collaborations and opportunities in data systems for AI.</p>
+        <ul class="contact-list">
+          <li><span class="contact-label">Email</span><a href="mailto:victorlim@snu.ac.kr">victorlim@snu.ac.kr</a></li>
+          <li><span class="contact-label">Affiliation</span><span>Seoul National University</span></li>
+          <li><span class="contact-label">Google Scholar</span><a href="https://scholar.google.com/citations?user=qbUwUoAAAAAJ" target="_blank" rel="noopener">scholar.google.com</a></li>
+          <li><span class="contact-label">DBLP</span><a href="https://dblp.org/pid/349/4875" target="_blank" rel="noopener">dblp.org/pid/349/4875</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year">2026</span> Mintaek Lim · Last updated Dec 2026</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/vecspace.js"></script>
+  <script src="assets/js/papers-sql.js"></script>
+</body>
+</html>
